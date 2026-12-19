@@ -162,8 +162,12 @@ peer discovery and an anonymity transport continue alongside Phase 4.
    sealed archive before it's retired, with any loss recorded
    ([RFC-0038](https://github.com/lantern-os/lantern-rfcs/blob/main/rfcs/0038-signed-models-and-kept-audit-history.md)). Keying the logs waits for a
    hardware secret: without one it would protect nothing against someone with the disk.
-3. [ ] **Board bring-up** (the installable track's step 6), then the root of trust, custody, measured and secure boot,
-   and IOMMU-confined drivers, as far as the board allows.
+3. [x] **Board bring-up** (the installable track's step 6): LanternOS runs on the Banana Pi K3 Pico-ITX from its NVMe
+   drive, and keeps files and decisions across a power cycle
+   ([RFC-0039](https://github.com/lantern-os/lantern-rfcs/blob/main/rfcs/0039-bring-up-on-the-k3-pico-itx.md)). It says at boot that it meets only the first
+   tier below.
+4. [ ] **IOMMU-confined drivers**, next, then the **root of trust**, custody, and measured and secure boot, as far as the
+   board allows.
 
 **Minimum hardware** (RFC-0036), in two tiers:
 
@@ -213,7 +217,12 @@ Each step needs its own RFC.
 5. [x] **Installing**: a bootable disk image a VM boots directly, through UEFI and a Lantern EFI loader, with the policy
    store, packages and files on it; installing is writing that image
    ([RFC-0032](https://github.com/lantern-os/lantern-rfcs/blob/main/rfcs/0032-installing-a-bootable-disk.md)). An installer inside LanternOS is future work.
-6. [ ] **Real hardware**: Phase 4's RISC-V board work, with [RFC-0023](https://github.com/lantern-os/lantern-rfcs/blob/main/rfcs/0023-hardware-key-custody-in-phase-4.md)'s checklist.
+6. [x] **Real hardware**: the same image, written to the NVMe drive of a Banana Pi K3 Pico-ITX, boots and passes step 5's
+   proof there ([RFC-0039](https://github.com/lantern-os/lantern-rfcs/blob/main/rfcs/0039-bring-up-on-the-k3-pico-itx.md)). The board's firmware needs two
+   settings on its onboard storage to find it.
+7. [ ] **Protection by the hardware**: the rest of Phase 4's board work, with
+   [RFC-0023](https://github.com/lantern-os/lantern-rfcs/blob/main/rfcs/0023-hardware-key-custody-in-phase-4.md)'s checklist. Until then, keys are demo keys
+   and the system isn't for real data.
 
 `x86-64` boot stays deferred; QEMU's `riscv64 virt` is the VM target until a decision says otherwise.
 
