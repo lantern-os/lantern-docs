@@ -166,8 +166,10 @@ peer discovery and an anonymity transport continue alongside Phase 4.
    drive, and keeps files and decisions across a power cycle
    ([RFC-0039](https://github.com/lantern-os/lantern-rfcs/blob/main/rfcs/0039-bring-up-on-the-k3-pico-itx.md)). It says at boot that it meets only the first
    tier below.
-4. [ ] **IOMMU-confined drivers**, next, then the **root of trust**, custody, and measured and secure boot, as far as the
-   board allows.
+4. [x] **IOMMU-confined drivers:** the disk's controller reaches only its driver's memory, on the board and in QEMU, and a
+   machine whose IOMMU can't be turned on is refused
+   ([RFC-0040](https://github.com/lantern-os/lantern-rfcs/blob/main/rfcs/0040-iommu-confined-drivers.md)).
+5. [ ] The **root of trust**, custody, and measured and secure boot, next, as far as the board allows.
 
 **Minimum hardware** (RFC-0036), in two tiers:
 
